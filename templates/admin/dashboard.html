@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Админка</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-bg-primary">
+            <div class="card-body">
+                <h6 class="card-subtitle">Пользователей</h6>
+                <p class="display-6 mb-0">{{ stats.users }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-success">
+            <div class="card-body">
+                <h6 class="card-subtitle">Сообщений</h6>
+                <p class="display-6 mb-0">{{ stats.messages }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-warning">
+            <div class="card-body">
+                <h6 class="card-subtitle">Активных напоминаний</h6>
+                <p class="display-6 mb-0">{{ stats.reminders_active }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-secondary">
+            <div class="card-body">
+                <h6 class="card-subtitle">Сработавших</h6>
+                <p class="display-6 mb-0">{{ stats.reminders_done }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="list-group">
+    <a href="{{ url_for('admin_users') }}" class="list-group-item list-group-item-action">
+        Пользователи
+    </a>
+    <a href="{{ url_for('admin_dialogs') }}" class="list-group-item list-group-item-action">
+        История диалогов (последние 200)
+    </a>
+    <a href="{{ url_for('admin_logs') }}" class="list-group-item list-group-item-action">
+        Логи приложения
+    </a>
+</div>
+{% endblock %}

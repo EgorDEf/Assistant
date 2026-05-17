@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Пользователи</h1>
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-link mb-3">Назад в админку</a>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, msg in messages %}
+        <div class="alert alert-{{ category }}">{{ msg }}</div>
+    {% endfor %}
+{% endwith %}
+
+<table class="table table-sm align-middle">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Имя</th>
+            <th>Email</th>
+            <th>Сообщений</th>
+            <th>Регистрация</th>
+            <th>Админ</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user, msg_count in rows %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ msg_count }}</td>
+                <td>{{ user.created_date.strftime('%d.%m.%Y %H:%M') }}</td>
+                <td>
+                    {% if user.is_admin %}
+                        <span class="badge bg-success">да</span>
+                    {% else %}
+                        <span class="badge bg-secondary">нет</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if user.id != current_user.id %}
+                        <form method="post"
+                              action="{{ url_for('admin_toggle_admin', user_id=user.id) }}"
+                              class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-primary">
+                                {{ 'снять админа' if user.is_admin else 'сделать админом' }}
+                            </button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

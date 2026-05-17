@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">История диалогов</h1>
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-link mb-3">Назад в админку</a>
+
+<table class="table table-sm">
+    <thead>
+        <tr>
+            <th>Время</th>
+            <th>Пользователь</th>
+            <th>Кто</th>
+            <th>Текст</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for msg, user in msgs %}
+            <tr>
+                <td><small>{{ msg.created_date.strftime('%d.%m %H:%M:%S') }}</small></td>
+                <td>{{ user.email }}</td>
+                <td>
+                    {% if msg.is_user %}
+                        <span class="badge bg-primary">user</span>
+                    {% else %}
+                        <span class="badge bg-secondary">bot</span>
+                    {% endif %}
+                </td>
+                <td style="white-space: pre-wrap;">{{ msg.text }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

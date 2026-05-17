@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Напоминания</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, msg in messages %}
+        <div class="alert alert-{{ category }}">{{ msg }}</div>
+    {% endfor %}
+{% endwith %}
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Новое напоминание</h4>
+        <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+                {{ form.text.label(class="form-label") }}
+                {{ form.text(class="form-control", placeholder="Позвонить маме") }}
+                {% for err in form.text.errors %}
+                    <div class="text-danger small">{{ err }}</div>
+                {% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form.remind_at.label(class="form-label") }}
+                {{ form.remind_at(class="form-control") }}
+                {% for err in form.remind_at.errors %}
+                    <div class="text-danger small">{{ err }}</div>
+                {% endfor %}
+            </div>
+            {{ form.submit(class="btn btn-primary") }}
+        </form>
+    </div>
+
+    <div class="col-md-6">
+        <h4>Активные</h4>
+        {% if active %}
+            <ul class="list-group mb-4">
+                {% for rem in active %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <div>{{ rem.text }}</div>
+                            <small class="text-muted">
+                                {{ rem.remind_at.strftime('%d.%m.%Y %H:%M') }}
+                            </small>
+                        </div>
+                        <form method="post"
+                              action="{{ url_for('reminder_delete', reminder_id=rem.id) }}"
+                              onsubmit="return confirm('Удалить напоминание?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                Удалить
+                            </button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-muted">Пока нет активных напоминаний.</p>
+        {% endif %}
+
+        {% if done %}
+            <h4>Уже сработали</h4>
+            <ul class="list-group">
+                {% for rem in done %}
+                    <li class="list-group-item text-muted">
+                        <s>{{ rem.text }}</s>
+                        <br>
+                        <small>{{ rem.remind_at.strftime('%d.%m.%Y %H:%M') }}</small>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

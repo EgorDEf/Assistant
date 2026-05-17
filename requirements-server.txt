@@ -1,0 +1,10 @@
+flask
+flask-wtf
+flask-login
+sqlalchemy
+sqlalchemy-serializer
+requests
+wtforms
+email-validator
+pymorphy3
+pymorphy3-dicts-ru
